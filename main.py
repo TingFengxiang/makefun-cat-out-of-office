@@ -13,7 +13,10 @@ PUNCHLINE = "and I will ignore it in order of importance."
 
 
 def entry_text():
-    return SETUP + " " + PUNCHLINE + "\n"
+    # One line only: the gate caps the entry at 200 characters.
+    line = " ".join((SETUP, PUNCHLINE))
+    assert len(line) <= 200, len(line)
+    return line + "\n"
 
 
 def main():
